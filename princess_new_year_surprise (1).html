@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170d24">
+  <title>For My Princess 💜</title>
+  <style>
+    :root { --bg:#100918; --panel:#21132e; --pink:#ffb7d5; --lav:#c9a7ff; --white:#fff8ff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; min-height:100vh; color:var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 0%, #45204f 0%, #1b1028 42%, var(--bg) 100%);
+      overflow-x:hidden;
+    }
+    button { font:inherit; }
+    .screen { min-height:100svh; display:flex; align-items:center; justify-content:center; padding:28px 18px; }
+    .count-card {
+      width:min(100%,520px); text-align:center; padding:36px 22px;
+      border:1px solid #ffffff24; border-radius:28px;
+      background:#1b1029d9; box-shadow:0 20px 70px #0008; backdrop-filter:blur(12px);
+    }
+    .eyebrow { color:var(--pink); letter-spacing:3px; text-transform:uppercase; font:600 11px Arial,sans-serif; }
+    h1 { font-size:clamp(2.2rem,9vw,4rem); line-height:1.05; margin:18px 0 12px; font-weight:normal; }
+    .sub { color:#e7d9ef; font:15px/1.6 Arial,sans-serif; }
+    .timer { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin:28px 0; }
+    .time-box { padding:15px 4px; border-radius:15px; background:#ffffff0c; border:1px solid #ffffff17; }
+    .number { display:block; font: bold clamp(1.5rem,7vw,2.4rem) Arial,sans-serif; color:var(--pink); font-variant-numeric:tabular-nums; }
+    .unit { display:block; margin-top:6px; color:#cdbbd6; font:10px Arial,sans-serif; letter-spacing:1px; text-transform:uppercase; }
+    .tiny { color:#bcaac7; font:12px/1.6 Arial,sans-serif; }
+    .surprise { display:none; opacity:0; }
+    .surprise.show { display:block; animation:fadeUp 1.2s ease forwards; }
+    .hero { min-height:78svh; display:flex; align-items:center; justify-content:center; text-align:center; padding:65px 20px 45px; position:relative; }
+    .hero-inner { max-width:700px; }
+    .heart { font-size:36px; animation:heartbeat 1.5s infinite; display:inline-block; }
+    .hero h2 { font-size:clamp(2.8rem,12vw,5.5rem); line-height:1; font-weight:normal; margin:20px 0; }
+    .hero p { color:#eadbed; font:15px/1.8 Arial,sans-serif; max-width:470px; margin:0 auto; }
+    .scroll-note { margin-top:38px; color:var(--pink); font:11px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; }
+    .content { width:min(100%,760px); margin:0 auto; padding:0 17px 70px; }
+    .section-title { text-align:center; font-size:clamp(1.8rem,7vw,2.5rem); font-weight:normal; margin:15px 0 10px; }
+    .section-note { text-align:center; color:#cdbbd6; font:13px/1.6 Arial,sans-serif; margin:0 0 25px; }
+    .gallery { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .photo {
+      position:relative; aspect-ratio:4/5; border-radius:18px; overflow:hidden;
+      background:linear-gradient(145deg,#392344,#1b1327); border:1px solid #ffffff20;
+      box-shadow:0 12px 30px #0004;
+    }
+    .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .placeholder { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#d8c1e6; font:12px Arial,sans-serif; text-align:center; padding:12px; }
+    .placeholder b { font-size:30px; font-weight:normal; }
+    .letter-wrap { margin-top:34px; padding:25px 21px; border-radius:22px; background:linear-gradient(145deg,#2a1938,#1a1125); border:1px solid #ffffff20; box-shadow:0 18px 45px #0004; }
+    .letter-label { color:var(--pink); font:11px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; }
+    .letter { white-space:pre-wrap; overflow-wrap:anywhere; min-height:180px; margin-top:19px; color:#f8eefa; font-size:17px; line-height:1.9; }
+    .letter.empty { color:#bba8c5; font-style:italic; }
+    .signature { margin-top:25px; text-align:right; color:var(--pink); font-size:20px; }
+    .replay { display:block; margin:32px auto 0; border:1px solid #e8b9df70; border-radius:999px; padding:13px 22px; color:#fff; background:#ffffff10; cursor:pointer; }
+    .replay:active { transform:scale(.98); }
+    footer { text-align:center; padding:12px 20px 45px; color:#a995b5; font:12px Arial,sans-serif; }
+    .sparkle { position:fixed; top:-20px; color:#ffd6ec; opacity:.8; pointer-events:none; z-index:5; animation:fall linear forwards; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)} }
+    @keyframes fall { to { transform:translateY(110vh) rotate(300deg); opacity:0; } }
+    @media(max-width:390px) { .count-card{padding:30px 14px}.timer{gap:6px}.time-box{padding:12px 2px}.gallery{gap:8px}.letter-wrap{padding:21px 17px} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important} }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen" id="countdownScreen">
+      <div class="count-card">
+        <div class="eyebrow">A little moment, just for you</div>
+        <h1>Before the new year…</h1>
+        <p class="sub">There is something waiting for my Princess. 💜</p>
+        <div class="timer" aria-live="polite">
+          <div class="time-box"><span class="number" id="days">00</span><span class="unit">Days</span></div>
+          <div class="time-box"><span class="number" id="hours">00</span><span class="unit">Hours</span></div>
+          <div class="time-box"><span class="number" id="minutes">00</span><span class="unit">Minutes</span></div>
+          <div class="time-box"><span class="number" id="seconds">00</span><span class="unit">Seconds</span></div>
+        </div>
+        <p class="tiny" id="countMessage">Counting down to January 1, 2027 · 12:00 AM</p>
+      </div>
+    </section>
+
+    <section class="surprise" id="surprise">
+      <header class="hero">
+        <div class="hero-inner">
+          <span class="heart">💜</span>
+          <div class="eyebrow">A new year, and still you</div>
+          <h2>Happy New Year,<br>My Princess</h2>
+          <p>Whatever this new year brings, I hope you always remember how special you are to me. This little surprise is here whenever you open it.</p>
+          <div class="scroll-note">A little surprise for you ↓</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <h3 class="section-title">Our little memories</h3>
+        <p class="section-note">Four moments I want to keep close. ✨</p>
+        <div class="gallery">
+          <div class="photo"><img src="image1.jpg" alt="Our memory 1" onerror="this.style.display='none'"><div class="placeholder"><b>♡</b>I LOVE YOU</div></div>
+          <div class="photo"><img src="image2.jpg" alt="Our memory 2" onerror="this.style.display='none'"><div class="placeholder"><b>♡</b>I MISS YOU</div></div>
+          <div class="photo"><img src="image3.jpg" alt="Our memory 3" onerror="this.style.display='none'"><div class="placeholder"><b>♡</b>I CARE FOR YOU</div></div>
+          <div class="photo"><img src="image4.jpg" alt="Our memory 4" onerror="this.style.display='none'"><div class="placeholder"><b>♡</b>MY PRINCESS</div></div>
+        </div>
+
+        <article class="letter-wrap">
+          <div class="letter-label">A letter from me to you</div>
+          <div class="letter empty" id="letter">Princess, I love you with all my heart. Our last year is a memorable and Im so thanful with you, YOU are perfect, You're always the love of my life. IM so HAPPY with you. Princess, let's never forget kung gi unsa nato pagbuhat and survive sa atong struggle, lets stand and fight for this upcoming new year, because this new year is new a journey for both of us. SO I love you, I will never forget you. You always filled my heart with love and joy. Thank you so much for being with me during the 2026.
+          </div>
+          <div class="signature">- I am Always yours. 💜</div>
+        </article>
+        <button class="replay" type="button" onclick="replaySurprise()">Replay the surprise ✨</button>
+      </div>
+      <footer>Made with love, for my Princess. 💜</footer>
+    </section>
+  </main>
+
+  <script>
+    // New Year in the Philippines (UTC+8). If she opens it after midnight,
+    // the countdown is skipped and the surprise appears right away.
+  const target = new Date('2027-01-01T00:00:00+08:00').getTime();
+    const countdownScreen = document.getElementById('countdownScreen');
+    const surprise = document.getElementById('surprise');
+    let interval;
+
+    function reveal() {
+      clearInterval(interval);
+      countdownScreen.style.display = 'none';
+      surprise.classList.add('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+      startSparkles();
+    }
+    function tick() {
+      const remaining = target - Date.now();
+      if (remaining <= 0) { reveal(); return; }
+      document.getElementById('days').textContent = String(Math.floor(remaining/86400000)).padStart(2,'0');
+      document.getElementById('hours').textContent = String(Math.floor((remaining%86400000)/3600000)).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(Math.floor((remaining%3600000)/60000)).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(Math.floor((remaining%60000)/1000)).padStart(2,'0');
+    }
+    function startSparkles() {
+      for (let i=0; i<22; i++) {
+        setTimeout(() => {
+          const s = document.createElement('span');
+          s.className = 'sparkle'; s.textContent = Math.random() > .5 ? '♡' : '✦';
+          s.style.left = Math.random()*100+'vw';
+          s.style.fontSize = (12+Math.random()*15)+'px';
+          s.style.animationDuration = (4+Math.random()*5)+'s';
+          document.body.appendChild(s);
+          setTimeout(()=>s.remove(),9500);
+        }, i*130);
+      }
+    }
+    function replaySurprise() {
+      surprise.classList.remove('show');
+      void surprise.offsetWidth;
+      surprise.classList.add('show');
+      window.scrollTo({top:0,behavior:'smooth'});
+      startSparkles();
+    }
+    tick();
+    interval = setInterval(tick,1000);
+  </script>
+</body>
+</html>
